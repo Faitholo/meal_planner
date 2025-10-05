@@ -1,0 +1,52 @@
+[tool.pytest.ini_options]
+# Pytest configuration file
+minversion = "6.0"
+addopts = [
+    "-ra",  # Show short test summary info for all except passed
+    "-q",   # Quiet mode
+    "--strict-markers",  # Strict marker validation
+    "--strict-config",   # Strict config validation
+    "--tb=short",       # Short traceback format
+]
+
+# Test discovery patterns
+testpaths = [
+    ".",
+]
+
+python_files = [
+    "test_*.py",
+    "*_test.py",
+    "test_meal_planner_pytest.py"
+]
+
+python_classes = [
+    "Test*",
+]
+
+python_functions = [
+    "test_*",
+]
+
+# Markers for organizing tests
+markers = [
+    "unit: Unit tests for individual functions",
+    "integration: Integration tests for CLI interface", 
+    "edge_case: Edge case and boundary condition tests",
+    "performance: Performance and load tests",
+    "slow: Tests that take a longer time to run",
+]
+
+# Filtering options
+filterwarnings = [
+    "ignore::UserWarning",
+    "ignore::DeprecationWarning",
+]
+
+# Output options
+console_output_style = "progress"
+junit_family = "xunit2"
+
+# Test collection
+# Note: collect_ignore is not supported in pyproject.toml, 
+# use pytest.ini or command line options instead
